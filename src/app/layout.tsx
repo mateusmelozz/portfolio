@@ -17,6 +17,7 @@ const description =
   "Desenvolvedor full stack e co-fundador da ERMAX. Sites, e-commerces e sistemas web com Next.js, React, TypeScript e Supabase.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mateus-melo.vercel.app"),
   title,
   description,
   authors: [{ name: profile.fullName }],

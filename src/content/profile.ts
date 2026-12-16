@@ -28,7 +28,16 @@ export const profile = {
 export const highlights = [
   { value: "4", label: "projetos desenvolvidos" },
   { value: "+1.600", label: "produtos em um e-commerce entregue" },
+  { value: "+50", label: "testes automatizados de banco de dados" },
   { value: "3 anos", label: "de formação técnica em informática" },
+];
+
+/** Linhas do terminal animado da abertura (HTML simples permitido nas respostas). */
+export const terminal = [
+  { cmd: "whoami", out: ['<span class="text-fg">Mateus Melo</span> — Desenvolvedor Full Stack'] },
+  { cmd: "cat stack.txt", out: ["Next.js · React · TypeScript · Tailwind CSS", "Supabase · PostgreSQL · Node.js · Vercel"] },
+  { cmd: "ls projetos/", out: ['<span class="text-accent-300">rs-parfum/</span>  <span class="text-accent-300">ermax-site/</span>  <span class="text-accent-300">ermax-financeiro/</span>  <span class="text-accent-300">hostee/</span>'] },
+  { cmd: "status", out: ['<span class="text-emerald-400">●</span> disponível para projetos e oportunidades'] },
 ];
 
 export interface Project {
@@ -46,6 +55,9 @@ export interface Project {
   mobile?: StaticImageData;
   gallery?: { src: StaticImageData; caption: string }[];
   note?: string;
+  challenge: string;
+  solution: string;
+  result: string;
 }
 
 export const projects: Project[] = [
@@ -67,6 +79,9 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vercel"],
     url: { href: "https://www.rsparfum.com.br", label: "rsparfum.com.br" },
+    challenge: "Vender on-line um catálogo grande — mais de 1.600 perfumes e 150 marcas — com uma experiência à altura de uma perfumaria premium.",
+    solution: "E-commerce sob medida: busca e filtros, tamanhos do mesmo perfume agrupados, checkout em etapas, frete integrado e um painel para a loja administrar produtos e preços.",
+    result: "Loja no ar em rsparfum.com.br, com catálogo completo e gestão feita pela própria cliente.",
     cover: rsInicio,
     mobile: rsCelular,
     gallery: [{ src: rsProduto, caption: "Página de produto" }],
@@ -88,6 +103,9 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Supabase", "Vercel"],
     url: { href: "https://www.ermax.com.br", label: "ermax.com.br" },
+    challenge: "Apresentar uma empresa nova com credibilidade e transformar visitas em pedidos de orçamento.",
+    solution: "Site com demonstrações interativas, SEO técnico e formulário integrado ao banco de dados, com validação no servidor e proteção anti-spam.",
+    result: "Canal de captação no ar em ermax.com.br, com painel administrativo para acompanhar os contatos.",
     cover: ermaxSite,
     mobile: ermaxCelular,
     gallery: [{ src: ermaxSolucoes, caption: "Seção de soluções" }],
@@ -108,6 +126,9 @@ export const projects: Project[] = [
       "Banco testado com testes automatizados em SQL",
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "SQL", "Zod", "Vercel Cron"],
+    challenge: "Controlar vendas parceladas, mensalidades, custos e a divisão de lucro entre sócios — sem depender de planilhas.",
+    solution: "Regras de negócio direto no PostgreSQL, segurança por linha (RLS), geração automática das mensalidades e alertas diários de cobrança.",
+    result: "Visão em tempo real do que entra, do que está atrasado e do lucro de cada projeto, com mais de 50 testes automatizados no banco.",
     cover: ermaxFin,
     gallery: [
       { src: ermaxMens, caption: "Mensalidades" },
@@ -119,6 +140,9 @@ export const projects: Project[] = [
     slug: "hostee",
     name: "Hostee",
     logo: hosteeLogo,
+    challenge: "Facilitar o agendamento de serviços oferecidos por várias empresas diferentes.",
+    solution: "Uma plataforma única em que cada empresa publica seus serviços e horários e o cliente agenda on-line.",
+    result: "Projeto apresentado como Trabalho de Conclusão de Curso, concluindo a formação técnica em 2025.",
     kind: "TCC · Técnico em Informática",
     year: "2025",
     summary:
@@ -159,3 +183,38 @@ export const skills = [
   { group: "Ferramentas", items: ["Git e GitHub", "Vercel", "Playwright", "ESLint", "Desenvolvimento assistido por IA"] },
   { group: "Negócio", items: ["Levantamento de requisitos", "Atendimento ao cliente", "SEO", "UI/UX"] },
 ];
+
+/** Seção "Como eu construo": práticas reais usadas nos projetos. */
+export const practices = [
+  { title: "Do problema ao deploy", text: "Entendo o negócio antes do código: requisitos, protótipo, desenvolvimento, publicação e manutenção — o ciclo completo." },
+  { title: "Dados seguros e testados", text: "Regras de negócio no PostgreSQL, segurança por linha (RLS) e testes automatizados no banco antes de cada entrega." },
+  { title: "Deploy contínuo", text: "GitHub conectado à Vercel: cada mudança aprovada vai para o ar automaticamente, com prévia para testar antes." },
+  { title: "Performance e SEO", text: "Páginas geradas de forma estática, imagens otimizadas, metadados, sitemap e dados estruturados." },
+  { title: "Responsivo de verdade", text: "Cada tela é verificada no celular e no computador — sem rolagem lateral e com toque confortável." },
+  { title: "IA no fluxo de trabalho", text: "Uso ferramentas de IA para acelerar o desenvolvimento, sempre com revisão, testes e responsabilidade sobre o resultado." },
+];
+
+/** Trecho real (simplificado) do sistema financeiro da ERMAX. */
+export const codeSample = {
+  file: "supabase/migrations/0002_vendas_recebimentos_custos.sql",
+  lang: "sql",
+  code: `-- Gera as próximas mensalidades de cada cliente,
+-- sem duplicar o que já existe (idempotente).
+create function generate_subscription_charges(
+  p_sale_id uuid default null,
+  p_months_ahead int default 6
+) returns int
+language plpgsql security invoker as $$
+begin
+  insert into sale_installments (sale_id, number, due_date, amount_cents)
+  select s.id, n + 1,
+         subscription_due_date(s.recurring_start, n, s.due_day),
+         s.total_cents
+  from sales s
+  cross join generate_series(0, 120) as n
+  where s.billing_type = 'mensalidade'
+    and s.recurring_active
+  on conflict (sale_id, number) do nothing;
+  ...
+end $$;`,
+};
