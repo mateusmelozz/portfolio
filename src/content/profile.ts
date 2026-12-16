@@ -20,7 +20,7 @@ export const profile = {
   intro:
     "Sou co-fundador da ERMAX e estudante de Ciência da Computação. Cuido do ciclo completo de um projeto: entendo o problema do cliente, desenho a solução, desenvolvo, coloco no ar e dou manutenção.",
   email: "mateussmeloo07@gmail.com",
-  linkedin: "https://www.linkedin.com/in/mateus-m-3b34162ab",
+  linkedin: "https://www.linkedin.com/in/mateus-melo-9476a63a7",
   github: "https://github.com/mateusmelozz",
   company: { name: "ERMAX", url: "https://www.ermax.com.br" },
 };
